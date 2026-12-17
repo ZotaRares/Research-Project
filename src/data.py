@@ -9,7 +9,7 @@ IMAGENET_STD = [0.229, 0.224, 0.225]
 
 
 def load_ham10000(data_dir, split_csv):
-    """Read the saved split and attach the path of each image."""
+    # Read the saved split and attach the path of each image.
     df = pd.read_csv(split_csv)
     paths = {p.stem: p for p in Path(data_dir).rglob("*.jpg")}
     df["path"] = df["image_id"].map(paths)
@@ -49,7 +49,7 @@ class SkinDataset(Dataset):
         return self.transform(img), int(row["label"])
 
 def load_pad_ufes_20(data_dir):
-    """Read PAD-UFES-20 (smartphone images) and make it look like our HAM10000 table."""
+    # Read PAD-UFES-20 (smartphone images) and make it look like our HAM10000 table.
     data_dir = Path(data_dir)
     meta_file = next(data_dir.rglob("metadata.csv"))              # find the table, in any subfolder
     df = pd.read_csv(meta_file)
